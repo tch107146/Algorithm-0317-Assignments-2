@@ -1,0 +1,82 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{xeCJK}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Structural Implementation and Mathematical Verification of Rooted Binary Trees\\
+}
+
+\author{\IEEEauthorblockN{Cheng-Hsu Tsai}
+\IEEEauthorblockA{\textit{Dept. of Computer Science and Information Engineering} \\
+\textit{National Penghu University of Science and Technology}\\
+Penghu, Taiwan}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper outlines the programmatic construction and property verification of a Rooted Binary Tree data structure. In algorithmic graph theory, a tree is an acyclic connected graph defined by $T=(V,E)$. By implementing a custom node structure in Java, this study physically models a hierarchical rooted tree to empirically compute foundational metrics, including node depth and overall tree height. Furthermore, the implementation rigorously validates the theoretical upper bound of node capacity in a binary tree, mathematically defined as $N_{max} = 2^{h+1} - 1$. The execution results confirm the accuracy of the recursive traversal algorithms used to traverse the structure and evaluate these properties.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Algorithms, Data Structures, Rooted Tree, Binary Tree, Recursion, Graph Theory
+\end{IEEEkeywords}
+
+\section{Introduction}
+In computer science, a tree is a fundamental non-linear data structure used to represent hierarchical relationships. Formally, a tree is defined as a graph $T=(V,E)$ consisting of a set of vertices (nodes) $V$ and a set of edges $E$, with the strict condition that it must be acyclic and connected. For a tree with $n$ nodes, the number of edges is strictly $|E| = n - 1$. 
+
+When a specific node is designated as the origin, the structure becomes a "Rooted Tree". A "Binary Tree" is a specialized form of a rooted tree where each node is restricted to having a maximum of two children (degree $\le 2$). This assignment focuses on building a definitive binary tree in Java to programmatically verify its inherent mathematical properties, such as depth, height, and maximum node capacity limits.
+
+\section{System Architecture and Implementation}
+The implementation utilizes Object-Oriented design patterns to represent the graph components and recursive algorithms to evaluate their state.
+
+\subsection{Node and Tree Architecture}
+The foundational building block is the \texttt{TreeNode} class. Following standard binary tree architecture, each node consists of three components: a \texttt{key} (to store the string identifier) and two recursive pointers, \texttt{left} and \texttt{right}, which link to child nodes. The \texttt{BinaryTree} class serves as the structural wrapper, containing a single \texttt{root} reference that anchors the entire graph.
+
+\subsection{Depth and Height Computation via Recursion}
+Depth and height are spatial metrics critical to tree analysis.
+\begin{itemize}
+    \item \textbf{Depth:} The depth of a node $v$ is defined as the exact number of edges on the path from the root node to $v$. This is calculated using a recursive search function \texttt{getDepth} that increments a depth counter as it traverses downward.
+    \item \textbf{Height:} The height $h$ of a tree is the maximum depth among all nodes in the tree ($h = \max depth(v)$). The \texttt{getHeight} function recursively determines the height of the left and right subtrees, returning the greater of the two plus one.
+\end{itemize}
+
+\section{Mathematical Verification}
+A core objective of this study is to verify the maximum node capacity theorem for a binary tree of a given height $h$. Because the maximum number of nodes at any level $i$ is $2^i$, the total maximum number of nodes ($N_{max}$) is the sum of a geometric series:
+$$ \sum_{i=0}^{h} 2^i = 2^{h+1} - 1 $$
+The system dynamically counts the actual instantiated nodes using the recursive \texttt{countNodes} method and compares this empirical count against the theoretical $N_{max}$ derived from the calculated height.
+
+\section{Execution Results and Analysis}
+The custom binary tree was initialized and populated with seven distinct nodes labeled A through G. The terminal execution trace is presented in Fig. \ref{fig:screenshot}.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.45\textwidth]{screenshot.png}}
+\caption{Terminal execution trace demonstrating binary tree construction, depth/height calculations, and mathematical formula verification.}
+\label{fig:screenshot}
+\end{figure}
+
+\subsection{Structural Integrity and Depth Validation}
+The system successfully modeled the targeted topology. The root node `A` was established at Level 0. Node `B` was verified to have a depth of 1 (Level 1). Node `F`, positioned as the left child of `C`, was correctly calculated to have a depth of 2 (Level 2). This confirms the accuracy of the \texttt{getDepth} recursive search algorithm.
+
+\subsection{Height Calculation}
+By traversing all leaf nodes (D, E, F, G), the \texttt{getHeight} algorithm determined that the longest path from the root consists of 2 edges. Consequently, the system correctly outputted the tree height as $h = 2$.
+
+\subsection{Theorem Validation}
+The empirical node counting function determined that exactly 7 nodes were active in the memory structure. Applying the calculated height ($h = 2$) to the theorem:
+$$ N_{max} = 2^{2+1} - 1 = 2^3 - 1 = 8 - 1 = 7 $$
+The theoretical maximum exactly matched the actual node count (7 = 7). The system successfully recognized this state, outputting "[Result] This is a Perfect Binary Tree. The formula holds true." This provides empirical validation of the geometric progression inherent to binary tree growth.
+
+\section{Conclusion}
+This study successfully engineered a functional Binary Tree data structure in Java from foundational principles. By implementing recursive traversal algorithms, the system accurately extracted critical topological metrics, specifically depth and height. Most importantly, the execution successfully juxtaposed empirical node counts with mathematical theories, physically validating the $N_{max} = 2^{h+1} - 1$ formula. This robust implementation establishes a solid framework for more advanced graph traversal methodologies, such as preorder, inorder, and postorder search algorithms.
+
+\end{document}
